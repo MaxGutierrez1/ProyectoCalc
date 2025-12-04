@@ -1,12 +1,14 @@
 from tkinter import *
 from tkinter import ttk
 from ttkthemes import ThemedTk
-from IntegracionBack import Integracion
+from IntegracionBack import Integrate
 
 class App:
     def __init__(self,root):
         root.geometry('750x600')
-        self.back = Integracion
+        #Back import
+        self.back = Integrate
+        
         self.title= Label(root,text="Calculadora de integración numérica",font=("",16))
         self.title.grid()
         
@@ -22,13 +24,13 @@ class App:
         self.func=Entry(root,width=35)
         self.func.grid(column=1,row=1)
         
-        #Button calcular logic
+        #Button calcular
         def clicked():
             selection = self.method.get()
-            carg=Label(root, text="Calculando...")
-            carg.grid()
-        btn=Button(root, text="Calcular",command=clicked)
-        btn.grid(column=2,row=1)
+            if(selection=='Simpson 1/3'):
+                print(2)
+        self.btn=Button(root, text="Calcular",command=clicked)
+        self.btn.grid(column=2,row=1)
 
 
 
